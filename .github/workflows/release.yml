@@ -1,0 +1,32 @@
+name: Release
+
+# Push a tag such as v1.0.0 to publish a GitHub Release with the tool attached.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        run: |
+          NAME=pfd-tag-extractor
+          mkdir -p dist/$NAME-$GITHUB_REF_NAME
+          cp index.html README.md LICENSE CHANGELOG.md dist/$NAME-$GITHUB_REF_NAME/
+          cp -r examples dist/$NAME-$GITHUB_REF_NAME/examples
+          cp index.html dist/$NAME.html
+          (cd dist && zip -r $NAME-$GITHUB_REF_NAME.zip $NAME-$GITHUB_REF_NAME)
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/pfd-tag-extractor.html" \
+            "dist/pfd-tag-extractor-$GITHUB_REF_NAME.zip" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes

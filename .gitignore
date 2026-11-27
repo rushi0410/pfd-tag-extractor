@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Local working files
+_site/
+dist/
+*.log
+node_modules/
+
+# Your own data - never commit real process data
+*.xlsx
+*.xls
+private/
+session-*.json
